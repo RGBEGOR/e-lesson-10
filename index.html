@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Опорный конспект — Латинская Америка</title>
+
+  <style>
+    :root{
+      --bg:#f2f2f2;
+      --paper:#ffffff;
+      --text:#111111;
+      --muted:#555555;
+      --line:#111111;
+      --soft:#f7f7f7;
+      --soft-border:#d9d9d9;
+      --radius:12px;
+      --focus:#2563eb;
+      --ok:#18794e;
+    }
+
+    *{box-sizing:border-box}
+
+    html,body{
+      margin:0;
+      padding:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    .toolbar{
+      position:sticky;
+      top:0;
+      z-index:100;
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:10px;
+      padding:10px;
+      background:#111;
+      box-shadow:0 2px 10px rgba(0,0,0,.12);
+    }
+
+    .toolbar button{
+      border:1px solid #fff;
+      background:#fff;
+      color:#111;
+      border-radius:999px;
+      padding:9px 16px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.2s ease;
+      font-size:14px;
+    }
+
+    .toolbar button:hover{
+      transform:translateY(-1px);
+    }
+
+    .toolbar button.primary{
+      background:#d4af37;
+      border-color:#d4af37;
+      color:#111;
+    }
+
+    .toolbar .hint{
+      width:100%;
+      text-align:center;
+      color:#d6d6d6;
+      font-size:12px;
+      line-height:1.35;
+    }
+
+    .sheet{
+      width:210mm;
+      min-height:297mm;
+      margin:16px auto;
+      padding:11mm;
+      background:var(--paper);
+      box-shadow:0 8px 24px rgba(0,0,0,.14);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .decor{
+      position:absolute;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      opacity:.14;
+    }
+
+    .ring,
+    .square{
+      position:absolute;
+      background:transparent;
+    }
+
+    .ring{
+      border:1.4px solid var(--line);
+      border-radius:50%;
+    }
+
+    .ring.dashed{
+      border-style:dashed;
+    }
+
+    .square{
+      border:1.4px solid var(--line);
+      border-radius:8px;
+    }
+
+    .square.dashed{
+      border-style:dashed;
+    }
+
+    .square.rotate-sm{ transform:rotate(8deg); }
+    .square.rotate-md{ transform:rotate(12deg); }
+    .square.rotate-neg{ transform:rotate(-10deg); }
+
+    .ring.r1{ width:86px; height:86px; top:16px; left:28px; }
+    .ring.r2{ width:42px; height:42px; top:42px; left:110px; }
+    .ring.r3{ width:76px; height:76px; top:18px; right:30px; }
+    .ring.r4{ width:34px; height:34px; top:62px; right:118px; }
+
+    .ring.r5{ width:68px; height:68px; left:10px; top:148px; }
+    .ring.r6{ width:30px; height:30px; left:38px; top:236px; }
+    .ring.r7{ width:60px; height:60px; right:10px; top:214px; }
+    .ring.r8{ width:28px; height:28px; right:52px; top:158px; }
+
+    .ring.r9{ width:78px; height:78px; left:14px; bottom:86px; }
+    .ring.r10{ width:34px; height:34px; left:96px; bottom:58px; }
+    .ring.r11{ width:72px; height:72px; right:18px; bottom:78px; }
+    .ring.r12{ width:28px; height:28px; right:96px; bottom:52px; }
+
+    .square.s1{ width:72px; height:72px; top:26px; left:160px; }
+    .square.s2{ width:52px; height:52px; top:34px; right:156px; }
+    .square.s3{ width:64px; height:64px; left:16px; top:312px; }
+    .square.s4{ width:44px; height:44px; right:18px; top:332px; }
+    .square.s5{ width:68px; height:68px; left:34px; bottom:182px; }
+    .square.s6{ width:50px; height:50px; right:40px; bottom:190px; }
+    .square.s7{ width:40px; height:40px; left:128px; bottom:34px; }
+    .square.s8{ width:58px; height:58px; right:138px; bottom:26px; }
+
+    .content{
+      position:relative;
+      z-index:1;
+    }
+
+    .top-grid{
+      display:grid;
+      grid-template-columns:1.5fr .8fr;
+      gap:10px;
+      margin-bottom:10px;
+    }
+
+    .card{
+      border:1.15px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.97);
+    }
+
+    .card.soft{
+      background:var(--soft);
+    }
+
+    .title-card{
+      padding:12px 14px;
+    }
+
+    .tag{
+      display:inline-block;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:3px 8px;
+      font-size:10px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:6px;
+      background:#fff;
+    }
+
+    h1{
+      margin:0;
+      font-size:22px;
+      line-height:1.12;
+      letter-spacing:-.2px;
+    }
+
+    .subtitle{
+      margin-top:6px;
+      font-size:12px;
+      line-height:1.35;
+      color:var(--muted);
+    }
+
+    .student-card{
+      padding:11px 12px;
+    }
+
+    .student-card .head{
+      font-size:12px;
+      font-weight:800;
+      text-transform:uppercase;
+      margin-bottom:8px;
+      padding-bottom:5px;
+      border-bottom:1px dashed var(--line);
+    }
+
+    .field{
+      display:grid;
+      grid-template-columns:56px 1fr;
+      gap:8px;
+      align-items:end;
+      margin-bottom:8px;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .field:last-child{
+      margin-bottom:0;
+    }
+
+    .line{
+      min-height:22px;
+      border-bottom:1px solid var(--line);
+      padding:2px 4px;
+      line-height:1.35;
+    }
+
+    .focus-card{
+      padding:9px 12px;
+      margin-bottom:10px;
+      font-size:12.5px;
+      line-height:1.35;
+    }
+
+    .focus-card b{
+      font-size:13px;
+    }
+
+    .section{
+      margin-bottom:10px;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:6px;
+      font-size:13px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.05em;
+    }
+
+    .section-title .solid{
+      flex:1;
+      border-top:1.1px solid var(--line);
+    }
+
+    .section-title .dashed{
+      flex:1;
+      border-top:1.1px dashed var(--line);
+      max-width:74px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      table-layout:fixed;
+      background:rgba(255,255,255,.98);
+    }
+
+    th,td{
+      border:1px solid var(--line);
+      padding:7px 8px;
+      vertical-align:top;
+      font-size:12px;
+    }
+
+    th{
+      background:var(--soft);
+      text-align:left;
+      font-weight:800;
+    }
+
+    .summary td{
+      height:38px;
+    }
+
+    .country{
+      width:18%;
+      text-align:center;
+      font-weight:800;
+    }
+
+    .notes-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:8px;
+    }
+
+    .note-card{
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:8px 9px 9px;
+      background:#fff;
+    }
+
+    .note-title{
+      font-size:13px;
+      font-weight:800;
+      margin-bottom:6px;
+      padding-bottom:4px;
+      border-bottom:1px dashed var(--line);
+    }
+
+    .write-lines{
+      width:100%;
+      min-height:68px;
+      border:0;
+      outline:none;
+      resize:vertical;
+      overflow:hidden;
+      display:block;
+      color:#111;
+      font-family:Arial, Helvetica, sans-serif;
+      font-size:12.5px;
+      line-height:24px;
+      padding:0 4px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 22px,
+          rgba(17,17,17,.95) 23px,
+          transparent 24px
+        );
+      white-space:pre-wrap;
+    }
+
+    .write-lines.big{
+      min-height:78px;
+    }
+
+    .write-lines:focus,
+    .line:focus,
+    td[contenteditable="true"]:focus{
+      box-shadow:0 0 0 2px rgba(37,99,235,.18);
+      border-radius:6px;
+    }
+
+    .dates td{
+      height:38px;
+    }
+
+    .date-col{
+      width:16%;
+      text-align:center;
+      font-weight:800;
+      background:#fcfcfc;
+    }
+
+    .date-answer{
+      min-height:26px;
+      padding:2px 4px;
+      line-height:1.35;
+      white-space:pre-wrap;
+    }
+
+    .terms-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+    }
+
+    .term-card{
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:8px 9px;
+      background:#fff;
+      min-height:72px;
+    }
+
+    .term-card b{
+      display:block;
+      font-size:12.5px;
+      margin-bottom:5px;
+      padding-bottom:3px;
+      border-bottom:1px solid var(--soft-border);
+    }
+
+    .term-card .write-lines{
+      min-height:42px;
+      line-height:18px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 16px,
+          rgba(17,17,17,.95) 17px,
+          transparent 18px
+        );
+    }
+
+    .footer{
+      margin-top:8px;
+      padding-top:6px;
+      border-top:1px dashed #888;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font-size:10px;
+      color:#555;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%) translateY(20px);
+      opacity:0;
+      pointer-events:none;
+      z-index:200;
+      background:#111;
+      color:#fff;
+      border-radius:999px;
+      padding:10px 15px;
+      font-size:13px;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+      transition:.25s ease;
+    }
+
+    .toast.show{
+      opacity:1;
+      transform:translateX(-50%) translateY(0);
+    }
+
+    [contenteditable="true"]{
+      outline:none;
+    }
+
+    @page{
+      size:A4;
+      margin:0;
+    }
+
+    @media print{
+      html,body{
+        background:#fff;
+      }
+
+      .toolbar,
+      .toast{
+        display:none;
+      }
+
+      .sheet{
+        width:210mm;
+        min-height:297mm;
+        margin:0;
+        padding:11mm;
+        box-shadow:none;
+      }
+
+      .write-lines{
+        resize:none;
+      }
+    }
+
+    @media screen and (max-width:900px){
+      body{
+        background:#fff;
+      }
+
+      .toolbar{
+        position:sticky;
+        align-items:center;
+      }
+
+      .toolbar button{
+        padding:9px 12px;
+        font-size:13px;
+      }
+
+      .sheet{
+        width:100%;
+        min-height:auto;
+        margin:0;
+        padding:16px;
+        box-shadow:none;
+      }
+
+      .top-grid,
+      .terms-grid{
+        grid-template-columns:1fr;
+      }
+
+      h1{
+        font-size:20px;
+      }
+
+      th,td{
+        font-size:11.5px;
+        padding:6px;
+      }
+
+      .write-lines{
+        min-height:90px;
+        font-size:14px;
+        line-height:26px;
+        background:
+          repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 24px,
+            rgba(17,17,17,.95) 25px,
+            transparent 26px
+          );
+      }
+
+      .term-card .write-lines{
+        min-height:64px;
+        line-height:22px;
+        background:
+          repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 20px,
+            rgba(17,17,17,.95) 21px,
+            transparent 22px
+          );
+      }
+
+      .decor{
+        opacity:.08;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="primary" onclick="downloadWord()">Скачать Word</button>
+    <button onclick="saveWork()">Сохранить</button>
+    <button onclick="window.print()">Печать / PDF</button>
+    <button onclick="clearNotes()">Очистить</button>
+    <div class="hint">
+      Пиши прямо в поля. Работа автоматически сохраняется в браузере.
+      Ctrl + S — скачать Word, Ctrl + P — печать.
+    </div>
+  </div>
+
+  <main class="sheet" id="workSheet">
+    <div class="decor" aria-hidden="true">
+      <span class="ring r1"></span>
+      <span class="ring r2 dashed"></span>
+      <span class="ring r3 dashed"></span>
+      <span class="ring r4"></span>
+      <span class="ring r5 dashed"></span>
+      <span class="ring r6"></span>
+      <span class="ring r7"></span>
+      <span class="ring r8 dashed"></span>
+      <span class="ring r9"></span>
+      <span class="ring r10 dashed"></span>
+      <span class="ring r11 dashed"></span>
+      <span class="ring r12"></span>
+
+      <span class="square s1 rotate-sm"></span>
+      <span class="square s2 dashed rotate-neg"></span>
+      <span class="square s3 rotate-md"></span>
+      <span class="square s4 dashed rotate-sm"></span>
+      <span class="square s5 dashed rotate-neg"></span>
+      <span class="square s6 rotate-md"></span>
+      <span class="square s7 dashed rotate-sm"></span>
+      <span class="square s8 rotate-neg"></span>
+    </div>
+
+    <div class="content">
+
+      <section class="top-grid">
+        <div class="title-card card">
+          <div class="tag">Опорный конспект</div>
+          <h1>Латинская Америка: реформы и пути развития</h1>
+          <div class="subtitle">
+            Вторая половина XX века
+          </div>
+        </div>
+
+        <div class="student-card card">
+          <div class="head">Данные ученика</div>
+
+          <div class="field">
+            <span>ФИО:</span>
+            <div class="line editable" data-key="fio" contenteditable="true" spellcheck="true"></div>
+          </div>
+
+          <div class="field">
+            <span>Класс:</span>
+            <div class="line editable" data-key="className" contenteditable="true" spellcheck="true"></div>
+          </div>
+
+          <div class="field">
+            <span>Дата:</span>
+            <div class="line editable" data-key="date" id="dateLine" contenteditable="true" spellcheck="false"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="focus-card card soft">
+        <b>Главный вопрос:</b>
+        почему страны Латинской Америки выбрали разные пути развития —
+        революцию, реформы или диктатуру?
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <span>Самое главное</span>
+          <span class="solid"></span>
+          <span class="dashed"></span>
+        </div>
+
+        <table class="summary">
+          <thead>
+            <tr>
+              <th class="country">Страна</th>
+              <th>Путь</th>
+              <th>Ключевая опора</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="country">Куба</td>
+              <td>Революционный</td>
+              <td>Фидель Кастро, 1959 год</td>
+            </tr>
+            <tr>
+              <td class="country">Мексика</td>
+              <td>Реформистский</td>
+              <td>Постепенные реформы, рост промышленности</td>
+            </tr>
+            <tr>
+              <td class="country">Чили</td>
+              <td>Неоконсервативный / диктатура</td>
+              <td>Пиночет, переворот 1973 года</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <span>Записи по теме</span>
+          <span class="solid"></span>
+          <span class="dashed"></span>
+        </div>
+
+        <div class="notes-grid">
+          <div class="note-card">
+            <div class="note-title">1. Куба</div>
+            <textarea class="write-lines big editable" data-key="cuba" spellcheck="true" placeholder="Запиши главное по Кубе..."></textarea>
+          </div>
+
+          <div class="note-card">
+            <div class="note-title">2. Мексика</div>
+            <textarea class="write-lines big editable" data-key="mexico" spellcheck="true" placeholder="Запиши главное по Мексике..."></textarea>
+          </div>
+
+          <div class="note-card">
+            <div class="note-title">3. Чили</div>
+            <textarea class="write-lines big editable" data-key="chile" spellcheck="true" placeholder="Запиши главное по Чили..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <span>Ключевые даты</span>
+          <span class="solid"></span>
+          <span class="dashed"></span>
+        </div>
+
+        <table class="dates">
+          <tbody>
+            <tr>
+              <td class="date-col">1959</td>
+              <td>
+                <div class="date-answer editable" data-key="date1959" contenteditable="true" spellcheck="true"></div>
+              </td>
+              <td class="date-col">1962</td>
+              <td>
+                <div class="date-answer editable" data-key="date1962" contenteditable="true" spellcheck="true"></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="date-col">1970</td>
+              <td>
+                <div class="date-answer editable" data-key="date1970" contenteditable="true" spellcheck="true"></div>
+              </td>
+              <td class="date-col">1973</td>
+              <td>
+                <div class="date-answer editable" data-key="date1973" contenteditable="true" spellcheck="true"></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="date-col">1989</td>
+              <td>
+                <div class="date-answer editable" data-key="date1989" contenteditable="true" spellcheck="true"></div>
+              </td>
+              <td class="date-col">Важно</td>
+              <td>
+                <div class="date-answer editable" data-key="important" contenteditable="true" spellcheck="true"></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <span>Термины</span>
+          <span class="solid"></span>
+          <span class="dashed"></span>
+        </div>
+
+        <div class="terms-grid">
+          <div class="term-card">
+            <b>Карибский кризис</b>
+            <textarea class="write-lines editable" data-key="termCaribbean" spellcheck="true" placeholder="Определение..."></textarea>
+          </div>
+
+          <div class="term-card">
+            <b>Неоконсервативный путь</b>
+            <textarea class="write-lines editable" data-key="termNeo" spellcheck="true" placeholder="Определение..."></textarea>
+          </div>
+
+          <div class="term-card">
+            <b>Реформистский путь</b>
+            <textarea class="write-lines editable" data-key="termReform" spellcheck="true" placeholder="Определение..."></textarea>
+          </div>
+
+          <div class="term-card">
+            <b>Военная хунта</b>
+            <textarea class="write-lines editable" data-key="termJunta" spellcheck="true" placeholder="Определение..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">
+        <span>Работа ученика</span>
+        <span>Опорный конспект • Латинская Америка</span>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const LS_KEY = "latin-america-work:v2";
+    const dateLine = document.getElementById("dateLine");
+    const toastEl = document.getElementById("toast");
+
+    function setToday(){
+      const now = new Date();
+      const d = String(now.getDate()).padStart(2, "0");
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const y = now.getFullYear();
+
+      if(dateLine && !dateLine.textContent.trim()){
+        dateLine.textContent = `${d}.${m}.${y}`;
+      }
+    }
+
+    function showToast(text){
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 1700);
+    }
+
+    function escapeHtml(text){
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getValue(el){
+      if(el.tagName === "TEXTAREA") return el.value;
+      return el.textContent;
+    }
+
+    function setValue(el, value){
+      if(el.tagName === "TEXTAREA") el.value = value || "";
+      else el.textContent = value || "";
+
+      autoResize(el);
+    }
+
+    function getData(){
+      const data = {};
+
+      document.querySelectorAll(".editable[data-key]").forEach(el => {
+        data[el.dataset.key] = getValue(el);
+      });
+
+      return data;
+    }
+
+    function saveWork(silent = false){
+      localStorage.setItem(LS_KEY, JSON.stringify(getData()));
+
+      if(!silent){
+        showToast("Работа сохранена в браузере");
+      }
+    }
+
+    function loadWork(){
+      try{
+        const saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+
+        document.querySelectorAll(".editable[data-key]").forEach(el => {
+          if(saved[el.dataset.key] !== undefined){
+            setValue(el, saved[el.dataset.key]);
+          }
+        });
+      }catch(e){
+        console.warn("Не удалось загрузить сохранение:", e);
+      }
+    }
+
+    function clearNotes(){
+      const ok = confirm("Очистить работу ученика? Дата останется сегодняшней.");
+      if(!ok) return;
+
+      document.querySelectorAll(".editable[data-key]").forEach(el => {
+        if(el.id !== "dateLine") setValue(el, "");
+      });
+
+      if(dateLine) dateLine.textContent = "";
+      setToday();
+
+      saveWork(true);
+      showToast("Поля очищены");
+    }
+
+    function autoResize(el){
+      if(el && el.tagName === "TEXTAREA"){
+        el.style.height = "auto";
+
+        const minHeight = el.classList.contains("big") ? 78 : 42;
+        el.style.height = Math.max(el.scrollHeight, minHeight) + "px";
+      }
+    }
+
+    function plainPaste(e){
+      const target = e.target;
+
+      if(target && target.isContentEditable){
+        e.preventDefault();
+
+        const text = (e.clipboardData || window.clipboardData).getData("text/plain");
+        document.execCommand("insertText", false, text);
+      }
+    }
+
+    function filenameSafe(text){
+      return String(text || "")
+        .trim()
+        .replace(/[\\/:*?"<>|]+/g, "")
+        .replace(/\s+/g, "_")
+        .slice(0, 50) || "ученик";
+    }
+
+    function nl2br(text){
+      return escapeHtml(text).replace(/\n/g, "<br>");
+    }
+
+    function buildWordHtml(){
+      const data = getData();
+
+      const fio = escapeHtml(data.fio || "");
+      const className = escapeHtml(data.className || "");
+      const date = escapeHtml(data.date || "");
+
+      return `
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Опорный конспект — Латинская Америка</title>
+<style>
+  @page WordSection1 {
+    size: 21cm 29.7cm;
+    margin: 1.5cm;
+  }
+
+  div.WordSection1 {
+    page: WordSection1;
+  }
+
+  body{
+    font-family: Arial, sans-serif;
+    color:#111;
+    font-size:12pt;
+    line-height:1.35;
+  }
+
+  h1{
+    font-size:20pt;
+    margin:0 0 8pt 0;
+    text-align:center;
+  }
+
+  .subtitle{
+    text-align:center;
+    margin-bottom:14pt;
+    color:#555;
+  }
+
+  .meta{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:12pt;
+  }
+
+  .meta td{
+    border:1px solid #111;
+    padding:6pt;
+  }
+
+  .block-title{
+    font-weight:bold;
+    text-transform:uppercase;
+    margin:12pt 0 5pt;
+    border-bottom:1px solid #111;
+    padding-bottom:3pt;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:6pt 0 12pt;
+  }
+
+  th,td{
+    border:1px solid #111;
+    padding:6pt;
+    vertical-align:top;
+  }
+
+  th{
+    background:#f2f2f2;
+  }
+
+  .answer{
+    min-height:35pt;
+  }
+
+  .small{
+    color:#555;
+    font-size:10pt;
+    text-align:right;
+    margin-top:14pt;
+  }
+</style>
+</head>
+<body>
+<div class="WordSection1">
+  <h1>Латинская Америка: реформы и пути развития</h1>
+  <div class="subtitle">Опорный конспект • Вторая половина XX века</div>
+
+  <table class="meta">
+    <tr>
+      <td><b>ФИО:</b> ${fio}</td>
+      <td><b>Класс:</b> ${className}</td>
+      <td><b>Дата:</b> ${date}</td>
+    </tr>
+  </table>
+
+  <p>
+    <b>Главный вопрос:</b>
+    почему страны Латинской Америки выбрали разные пути развития —
+    революцию, реформы или диктатуру?
+  </p>
+
+  <div class="block-title">Самое главное</div>
+
+  <table>
+    <tr>
+      <th>Страна</th>
+      <th>Путь</th>
+      <th>Ключевая опора</th>
+    </tr>
+    <tr>
+      <td><b>Куба</b></td>
+      <td>Революционный</td>
+      <td>Фидель Кастро, 1959 год</td>
+    </tr>
+    <tr>
+      <td><b>Мексика</b></td>
+      <td>Реформистский</td>
+      <td>Постепенные реформы, рост промышленности</td>
+    </tr>
+    <tr>
+      <td><b>Чили</b></td>
+      <td>Неоконсервативный / диктатура</td>
+      <td>Пиночет, переворот 1973 года</td>
+    </tr>
+  </table>
+
+  <div class="block-title">Записи по теме</div>
+
+  <table>
+    <tr>
+      <th style="width:22%;">Раздел</th>
+      <th>Запись ученика</th>
+    </tr>
+    <tr>
+      <td><b>1. Куба</b></td>
+      <td class="answer">${nl2br(data.cuba)}</td>
+    </tr>
+    <tr>
+      <td><b>2. Мексика</b></td>
+      <td class="answer">${nl2br(data.mexico)}</td>
+    </tr>
+    <tr>
+      <td><b>3. Чили</b></td>
+      <td class="answer">${nl2br(data.chile)}</td>
+    </tr>
+  </table>
+
+  <div class="block-title">Ключевые даты</div>
+
+  <table>
+    <tr>
+      <th style="width:18%;">Дата</th>
+      <th>Событие</th>
+      <th style="width:18%;">Дата</th>
+      <th>Событие</th>
+    </tr>
+    <tr>
+      <td><b>1959</b></td>
+      <td>${nl2br(data.date1959)}</td>
+      <td><b>1962</b></td>
+      <td>${nl2br(data.date1962)}</td>
+    </tr>
+    <tr>
+      <td><b>1970</b></td>
+      <td>${nl2br(data.date1970)}</td>
+      <td><b>1973</b></td>
+      <td>${nl2br(data.date1973)}</td>
+    </tr>
+    <tr>
+      <td><b>1989</b></td>
+      <td>${nl2br(data.date1989)}</td>
+      <td><b>Важно</b></td>
+      <td>${nl2br(data.important)}</td>
+    </tr>
+  </table>
+
+  <div class="block-title">Термины</div>
+
+  <table>
+    <tr>
+      <th style="width:32%;">Термин</th>
+      <th>Определение ученика</th>
+    </tr>
+    <tr>
+      <td><b>Карибский кризис</b></td>
+      <td>${nl2br(data.termCaribbean)}</td>
+    </tr>
+    <tr>
+      <td><b>Неоконсервативный путь</b></td>
+      <td>${nl2br(data.termNeo)}</td>
+    </tr>
+    <tr>
+      <td><b>Реформистский путь</b></td>
+      <td>${nl2br(data.termReform)}</td>
+    </tr>
+    <tr>
+      <td><b>Военная хунта</b></td>
+      <td>${nl2br(data.termJunta)}</td>
+    </tr>
+  </table>
+
+  <div class="small">Работа сформирована на учебном сайте</div>
+</div>
+</body>
+</html>`;
+    }
+
+    function downloadWord(){
+      saveWork(true);
+
+      const data = getData();
+      const fio = filenameSafe(data.fio);
+      const date = filenameSafe(data.date || "без_даты");
+      const html = buildWordHtml();
+
+      const blob = new Blob(["\ufeff", html], {
+        type:"application/msword;charset=utf-8"
+      });
+
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Опорный_конспект_Латинская_Америка_${fio}_${date}.doc`;
+
+      document.body.appendChild(a);
+      a.click();
+
+      setTimeout(() => {
+        URL.revokeObjectURL(a.href);
+        a.remove();
+      }, 500);
+
+      showToast("Word-файл скачан");
+    }
+
+    setToday();
+    loadWork();
+    setToday();
+
+    document.querySelectorAll(".editable[data-key]").forEach(el => {
+      autoResize(el);
+
+      el.addEventListener("input", () => {
+        autoResize(el);
+        saveWork(true);
+      });
+    });
+
+    document.addEventListener("paste", plainPaste);
+
+    document.addEventListener("keydown", e => {
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p"){
+        e.preventDefault();
+        window.print();
+      }
+
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s"){
+        e.preventDefault();
+        downloadWord();
+      }
+    });
+  </script>
+
+</body>
+</html>
